@@ -1,6 +1,9 @@
 [tool.setuptools]
 py-modules = []
 # cffi-modules handled in setup.py
+
+[tool.setuptools.package-data]
+pyfusefilter = ["py.typed", "*.pyi"]
 [project]
 name = "pyfusefilter"
 version = "1.3.3"
@@ -13,6 +16,9 @@ dependencies = ["cffi", "xxhash"]
 readme = "README.md"
 license = {file = "LICENSE"}
 requires-python = ">=3.0"
+classifiers = [
+    "Typing :: Typed",
+]
 
 [project.urls]
 Homepage = "https://github.com/FastFilter/pyfusefilter"
@@ -22,6 +28,11 @@ requires = ["setuptools", "wheel", "cffi"]
 build-backend = "setuptools.build_meta"
 
 # cibuildwheel settings live in pyproject-cibuildwheel.toml (see wheels.yml).
+
+[tool.mypy]
+python_version = "3.12"
+# Build script. It is not part of the runtime API.
+exclude = ["ffibuild\\.py"]
 
 [tool.pdoc]
 # pdoc configuration
