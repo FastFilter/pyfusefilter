@@ -13,6 +13,7 @@ setup(
     # license handled in pyproject.toml
     python_requires=">=3.0",
     packages=find_packages(),
+    package_data={"pyfusefilter": ["py.typed", "*.pyi"]},
     ext_package="pyfusefilter",
     # install_requires handled in pyproject.toml
     cffi_modules=["pyfusefilter/ffibuild.py:ffi"],
